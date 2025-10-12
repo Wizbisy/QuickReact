@@ -3,7 +3,8 @@ import "./globals.css"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import { Providers } from "./providers"
-
+import { sdk } from '@farcaster/miniapp-sdk'
+ 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
@@ -15,7 +16,6 @@ export const metadata: Metadata = {
     images: ["/preview.png"],
   },
 }
-
 export default function RootLayout({
   children,
 }: {
@@ -28,4 +28,5 @@ export default function RootLayout({
       </body>
     </html>
   )
+await sdk.actions.ready()
 }
